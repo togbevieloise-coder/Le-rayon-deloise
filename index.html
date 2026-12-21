@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Rayon d'Éloïse — Bibliothèque Numérique</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF7F2',
+                        burgundy: '#7A2E3A',
+                        'burgundy-dark': '#5E222B',
+                        gold: '#C89B3C',
+                        'gold-light': '#F4EBD9',
+                        charcoal: '#1F1F1F',
+                        whatsapp: '#1EA952',
+                        'whatsapp-dark': '#168740'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #1F1F1F;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        /* Effet de couverture de livre réaliste */
+        .book-cover {
+            position: relative;
+            box-shadow: -6px 6px 14px rgba(31, 31, 31, 0.14), inset 4px 0 8px rgba(255, 255, 255, 0.25), inset -2px 0 6px rgba(0, 0, 0, 0.18);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .book-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10px;
+            bottom: 0;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.22);
+            pointer-events: none;
+        }
+        .book-card:hover .book-cover {
+            transform: translateY(-4px);
+            box-shadow: -8px 12px 22px rgba(122, 46, 58, 0.2);
+        }
+        /* Hide scrollbar on filter pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-burgundy selection:text-white">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Logo & Brand -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-burgundy text-gold flex items-center justify-center shadow-sm group-hover:bg-burgundy-dark transition-colors">
+                        <!-- Book Icon SVG -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold text-burgundy leading-tight tracking-tight">Le Rayon d'Éloïse</h1>
+                        <p class="text-[11px] sm:text-xs text-stone-600 font-medium">Bibliothèque Numérique • Œuvres de TOGBEVI Eloïse</p>
+                    </div>
+                </a>
+
+                <!-- Actions: Search (desktop) & Cart Button -->
+                <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto order-3 sm:order-2">
+                    <div class="relative flex-1 sm:w-72 md:w-80">
+                        <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 12a7.5 7.5 0 0012.15 4.65z"/>
+                        </svg>
+                        <input
+                            id="searchInput"
+                            type="text"
+                            placeholder="Rechercher un livre, BEPC, conte..."
+                            class="w-full pl-10 pr-4 py-2 rounded-full bg-white border border-stone-200 text-sm text-charcoal placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-burgundy/30 focus:border-burgundy transition-all"
+                        >
+                    </div>
+                </div>
+
+                <!-- Cart Trigger -->
+                <button
+                    id="cartBtn"
+                    type="button"
+                    class="order-2 sm:order-3 relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-burgundy text-white text-sm font-medium shadow-sm hover:bg-burgundy-dark active:scale-95 transition-all cursor-pointer"
+                    aria-label="Ouvrir le panier"
+                >
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
+                    </svg>
+                    <span class="hidden sm:inline">Panier</span>
+                    <span id="cartCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-charcoal text-xs font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BANNER ==================== -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-burgundy via-[#6A2631] to-[#4E1B24] text-white">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#C89B3C_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+            <div class="max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold-light text-xs font-medium">
+                        <span>✨</span> Éditions numériques • Livraison instantanée au Bénin
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold text-charcoal text-xs font-bold shadow-sm">
+                        <span>🏷️</span> Des œuvres accessibles de 100 FCFA à 500 FCFA
+                    </span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4">
+                    Des histoires qui touchent le cœur & des manuels pour réussir.
+                </h2>
+                <p class="text-stone-200 text-sm sm:text-base leading-relaxed mb-6">
+                    Découvrez les romans, contes illustrés, livrets éducatifs maternelle et packs de révision BEPC/CM2 créés par <strong class="text-white">TOGBEVI Eloïse</strong>. Commandez facilement sur WhatsApp et payez via Mobile Money.
+                </p>
+                <div class="flex flex-wrap items-center gap-2.5 text-xs font-medium">
+                    <span class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">📱 MTN MoMo</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">💳 Moov Money</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">⚡ Celtiis Cash</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">📄 Format PDF Numérique</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN CATALOG ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+        <!-- Category Filter Pills -->
+        <div class="mb-7">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg sm:text-xl font-bold text-charcoal">Notre Catalogue</h3>
+                <span id="resultsCount" class="text-xs sm:text-sm text-stone-500 font-medium">13 ouvrages</span>
+            </div>
+            <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Book Grid -->
+        <div id="booksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-16 px-4">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-stone-200/70 flex items-center justify-center text-2xl">📚</div>
+            <h4 class="font-serif text-xl font-bold text-charcoal mb-1">Aucun livre trouvé</h4>
+            <p class="text-sm text-stone-500 mb-4">Essayez un autre mot-clé ou sélectionnez une autre catégorie.</p>
+            <button id="resetFiltersBtn" type="button" class="px-5 py-2 rounded-full bg-burgundy text-white text-sm font-medium hover:bg-burgundy-dark transition-colors">
+                Afficher tout le catalogue
+            </button>
+        </div>
+
+        <!-- ==================== HOW TO BUY (3 STEPS) ==================== -->
+        <section class="mt-14 sm:mt-16 bg-white rounded-3xl border border-stone-200/80 p-6 sm:p-10 shadow-sm">
+            <div class="text-center max-w-xl mx-auto mb-8">
+                <span class="text-xs font-bold uppercase tracking-wider text-gold">Simple, rapide & sécurisé</span>
+                <h3 class="text-2xl sm:text-3xl font-bold text-burgundy mt-1">Comment acheter vos livres ?</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Step 1 -->
+                <div class="flex flex-col items-center text-center p-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-light text-burgundy font-serif font-bold text-xl flex items-center justify-center mb-4">1</div>
+                    <h4 class="font-bold text-charcoal mb-2">Choisissez vos livres</h4>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Parcourez le rayon, cliquez sur un titre pour lire le résumé, et ajoutez un ou plusieurs ouvrages à votre panier.
+                    </p>
+                </div>
+                <!-- Step 2 -->
+                <div class="flex flex-col items-center text-center p-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-light text-burgundy font-serif font-bold text-xl flex items-center justify-center mb-4">2</div>
+                    <h4 class="font-bold text-charcoal mb-2">Commandez sur WhatsApp</h4>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Envoyez votre commande pré-remplie sur WhatsApp et réglez facilement par <strong>MTN MoMo</strong>, <strong>Moov Money</strong> ou <strong>Celtiis Cash</strong>.
+                    </p>
+                </div>
+                <!-- Step 3 -->
+                <div class="flex flex-col items-center text-center p-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-light text-burgundy font-serif font-bold text-xl flex items-center justify-center mb-4">3</div>
+                    <h4 class="font-bold text-charcoal mb-2">Recevez vos PDF</h4>
+                    <p class="text-sm text-stone-600 leading-relaxed">
+                        Dès confirmation de votre paiement, vos livres numériques (PDF haute qualité) vous sont livrés directement sur WhatsApp.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-charcoal text-stone-300 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-stone-800">
+                <div>
+                    <h4 class="font-serif text-xl font-bold text-white">Le Rayon d'Éloïse</h4>
+                    <p class="text-sm text-stone-400 mt-1">Bibliothèque numérique officielle de l'auteure <strong class="text-stone-200">TOGBEVI Eloïse</strong> — Bénin.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                    <span class="text-xs text-stone-400">Contact & Commandes WhatsApp :</span>
+                    <button
+                        type="button"
+                        onclick="openDirectWhatsApp('Bonjour Éloïse, je souhaite des informations sur les livres disponibles dans Le Rayon d\'Éloïse.')"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-whatsapp hover:bg-whatsapp-dark text-white text-sm font-medium transition-colors"
+                    >
+                        <span>+229 01 92 68 61 41</span>
+                    </button>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+                <p>© 2026 Le Rayon d'Éloïse — TOGBEVI Eloïse. Tous droits réservés.</p>
+                <p class="text-center sm:text-right">Note : Les prix affichés en FCFA sont provisoires et modifiables librement par l'auteure.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOOK DETAIL MODAL ==================== -->
+    <div id="bookModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="relative bg-cream rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200">
+            <button
+                type="button"
+                onclick="closeBookModal()"
+                class="sticky top-3 float-right mr-3 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-charcoal shadow-sm flex items-center justify-center text-lg font-bold transition-colors"
+                aria-label="Fermer"
+            >✕</button>
+            <div id="bookModalContent" class="p-6 sm:p-8">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SHOPPING CART DRAWER ==================== -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeCart()"></div>
+        <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-cream shadow-2xl flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 bg-white border-b border-stone-200">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-burgundy">Votre Panier</h3>
+                    <p id="cartSubtitle" class="text-xs text-stone-500">0 article sélectionné</p>
+                </div>
+                <button
+                    type="button"
+                    onclick="closeCart()"
+                    class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-charcoal flex items-center justify-center font-bold transition-colors"
+                    aria-label="Fermer le panier"
+                >✕</button>
+            </div>
+
+            <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="p-5 bg-white border-t border-stone-200 space-y-3">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-stone-600 font-medium">Total provisoire</span>
+                    <span id="cartTotal" class="text-xl font-bold text-burgundy">0 FCFA</span>
+                </div>
+                <p class="text-[11px] text-stone-500 text-center">Paiement par MTN MoMo, Moov Money ou Celtiis Cash lors de l'échange sur WhatsApp.</p>
+                <button
+                    id="checkoutCartBtn"
+                    type="button"
+                    onclick="checkoutCart()"
+                    class="w-full py-3.5 px-4 rounded-xl bg-whatsapp hover:bg-whatsapp-dark disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
+                >
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564c.173.087.289.129.332.202.043.073.043.423-.101.827z"/>
+                    </svg>
+                    <span>Commander sur WhatsApp</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==================== WHATSAPP CONFIRMATION MODAL ==================== -->
+    <div id="whatsappModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-stone-200">
+            <div class="flex items-start justify-between gap-3 mb-4">
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-whatsapp mb-1">Commande prête</span>
+                    <h3 class="font-serif text-xl font-bold text-charcoal">Envoyer sur WhatsApp</h3>
+                </div>
+                <button
+                    type="button"
+                    onclick="closeWhatsAppModal()"
+                    class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-charcoal flex items-center justify-center font-bold"
+                >✕</button>
+            </div>
+
+            <p class="text-sm text-stone-600 mb-3">
+                Voici votre message de commande pour le <strong class="text-charcoal">+229 01 92 68 61 41</strong>. Vous pouvez le copier ou ouvrir directement WhatsApp :
+            </p>
+
+            <textarea
+                id="whatsappMessagePreview"
+                rows="7"
+                readonly
+                class="w-full p-3.5 rounded-xl bg-cream border border-stone-200 text-xs sm:text-sm text-charcoal leading-relaxed focus:outline-none mb-4 resize-none"
+            ></textarea>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button
+                    id="copyMessageBtn"
+                    type="button"
+                    onclick="copyWhatsAppMessage()"
+                    class="flex-1 py-3 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-charcoal font-semibold text-sm transition-colors"
+                >
+                    Copier le message
+                </button>
+                <button
+                    type="button"
+                    onclick="sendToWhatsApp()"
+                    class="flex-1 py-3 px-4 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+                >
+                    <span>Ouvrir WhatsApp</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+        <div class="px-5 py-2.5 rounded-full bg-charcoal text-white text-sm font-medium shadow-lg flex items-center gap-2">
+            <span class="text-gold">✓</span>
+            <span id="toastText">Ajouté au panier</span>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <script>
+        // Numéro WhatsApp béninois de l'auteure (format international sans le +)
+        const WHATSAPP_NUMBER = '2290192686141';
+        const WHATSAPP_DISPLAY = '+229 01 92 68 61 41';
+
+        // Catégories du catalogue
+        const CATEGORIES = [
+            'Tout',
+            'Romans & Drames',
+            'Contes & Suspense',
+            'Éducatif & Maternelle',
+            'Manuels BEPC / CM2',
+            'Bien-être & Sketches'
+        ];
+
+        // Catalogue pré-rempli des œuvres de TOGBEVI Eloïse (prix accessibles de 100 à 500 FCFA)
+        const BOOKS = [
+            {
+                id: 1,
+                title: "Le prix de la lumière",
+                category: "Romans & Drames",
+                price: 400,
+                badge: "Drame familial illustré",
+                format: "PDF Numérique",
+                coverGradient: "from-[#7A2E3A] to-[#3B151B]",
+                accent: "#E3B85D",
+                summary: "Un drame familial bouleversant et riche en émotions sur les sacrifices, les secrets et la quête de vérité. Illustré avec soin pour une lecture immersive.",
+                details: "Drame familial illustré • Livraison instantanée au format PDF sur WhatsApp."
+            },
+            {
+                id: 2,
+                title: "L'Ombre d'un Mari Modèle",
+                category: "Romans & Drames",
+                price: 500,
+                badge: "11 chapitres illustrés",
+                format: "PDF Numérique",
+                coverGradient: "from-[#2C2A4A] to-[#121124]",
+                accent: "#C89B3C",
+                summary: "Derrière les apparences parfaites se cachent parfois des réalités insoupçonnées. Un récit captivant en 11 chapitres illustrés sur la confiance et les choix de vie.",
+                details: "11 chapitres complets illustrés • Format PDF haute qualité."
+            },
+            {
+                id: 3,
+                title: "La Reine des Mirages",
+                category: "Romans & Drames",
+                price: 350,
+                badge: "Mini-livre illustré",
+                format: "PDF Numérique",
+                coverGradient: "from-[#8F4A2B] to-[#4A2010]",
+                accent: "#F3D38C",
+                summary: "Une histoire envoûtante autour de l'illusion, de l'ambition et de la résilience, complétée par un épilogue émouvant.",
+                details: "Mini-livre illustré avec épilogue • Format PDF."
+            },
+            {
+                id: 4,
+                title: "La Tentatrice des Abysses",
+                category: "Contes & Suspense",
+                price: 350,
+                badge: "10 chapitres illustrés",
+                format: "PDF Numérique",
+                coverGradient: "from-[#174A5B] to-[#0B222A]",
+                accent: "#E0B963",
+                summary: "Un conte mystérieux et haletant mêlant traditions, tentations et courage. Dix chapitres illustrés pour tenir le lecteur en haleine jusqu'à la dernière page.",
+                details: "10 chapitres illustrés • Format PDF."
+            },
+            {
+                id: 5,
+                title: "Les Larmes d'Or et le Sommeil du Destin",
+                category: "Contes & Suspense",
+                price: 300,
+                badge: "Conte multi-épisodes",
+                format: "PDF Numérique",
+                coverGradient: "from-[#6E5120] to-[#36260B]",
+                accent: "#F7DC88",
+                summary: "Un conte poétique et moral multi-épisodes où l'espoir et la persévérance triomphent des épreuves du destin.",
+                details: "Conte illustré multi-épisodes • Format PDF."
+            },
+            {
+                id: 6,
+                title: "La Fée sous la Carapace",
+                category: "Contes & Suspense",
+                price: 200,
+                badge: "Conte pour tous",
+                format: "PDF Numérique",
+                coverGradient: "from-[#2E5E4E] to-[#163329]",
+                accent: "#E6C675",
+                summary: "Une tendre leçon sur la beauté intérieure et la bienveillance. Un conte illustré accessible aux enfants comme aux adultes.",
+                details: "Conte illustré pour tous • Format PDF."
+            },
+            {
+                id: 7,
+                title: "Kit Éducatif d'Hygiène (Bénin)",
+                category: "Éducatif & Maternelle",
+                price: 350,
+                badge: "6 épisodes + exercices",
+                format: "PDF Numérique",
+                coverGradient: "from-[#1E6B7B] to-[#103D47]",
+                accent: "#F2D379",
+                summary: "Apprendre les bons gestes d'hygiène au quotidien en 6 épisodes illustrés, avec exercices adaptés aux niveaux CI/CP/CM1/CM2 et une fiche pédagogique complète.",
+                details: "6 épisodes • Exercices CI/CP/CM1/CM2 • Fiche pédagogique incluse."
+            },
+            {
+                id: 8,
+                title: "Livret Éducatif Maternelle",
+                category: "Éducatif & Maternelle",
+                price: 300,
+                badge: "11 épisodes ludiques",
+                format: "PDF Numérique",
+                coverGradient: "from-[#B5543E] to-[#6B2A1C]",
+                accent: "#FFE194",
+                summary: "Un support coloré et structuré pour les tout-petits : alphabet, chiffres, petites poésies et évaluations ludiques répartis sur 11 épisodes.",
+                details: "11 épisodes : alphabet, chiffres, poésie, évaluations • Format PDF."
+            },
+            {
+                id: 9,
+                title: "L'Importance de l'École",
+                category: "Éducatif & Maternelle",
+                price: 250,
+                badge: "6 épisodes illustrés",
+                format: "PDF Numérique",
+                coverGradient: "from-[#3D5A80] to-[#1D2D44]",
+                accent: "#E9C46A",
+                summary: "Six épisodes illustrés accompagnés d'une fiche pédagogique pour motiver les enfants et sensibiliser sur la valeur de l'instruction.",
+                details: "6 épisodes illustrés & fiche pédagogique • Format PDF."
+            },
+            {
+                id: 10,
+                title: "Pack Révision BEPC (6 matières)",
+                category: "Manuels BEPC / CM2",
+                price: 500,
+                badge: "Programme Bénin",
+                format: "PDF Numérique",
+                coverGradient: "from-[#1D3557] to-[#0E1B2E]",
+                accent: "#E3B85D",
+                summary: "Le pack complet pour préparer sereinement le BEPC au Bénin : Maths, PCT, SVT, Anglais, Français et Histoire-Géographie réunis dans un format clair et pratique.",
+                details: "6 matières conformes au programme béninois • Format PDF."
+            },
+            {
+                id: 11,
+                title: "Épreuves CM2 + Corrigés",
+                category: "Manuels BEPC / CM2",
+                price: 300,
+                badge: "Sujets & corrigés",
+                format: "PDF Numérique",
+                coverGradient: "from-[#3B6E4C] to-[#1E3B27]",
+                accent: "#F3D38C",
+                summary: "Préparez efficacement le CEP avec ce recueil d'épreuves types CM2. Les sujets et les corrigés sont présentés séparément en PDF pour un meilleur entraînement.",
+                details: "Sujets et corrigés séparés en PDF • Idéal pour parents et enseignants."
+            },
+            {
+                id: 12,
+                title: "Série Sport, Bien-être & Nutrition",
+                category: "Bien-être & Sketches",
+                price: 250,
+                badge: "10 épisodes illustrés",
+                format: "PDF Numérique",
+                coverGradient: "from-[#4A6B3B] to-[#26381E]",
+                accent: "#F0D078",
+                summary: "Des conseils simples, pratiques et illustrés pour garder la forme au quotidien, mieux manger et adopter une routine bien-être équilibrée.",
+                details: "10 épisodes illustrés • Format PDF."
+            },
+            {
+                id: 13,
+                title: "Les Aventures de Léo (Sketches)",
+                category: "Bien-être & Sketches",
+                price: 100,
+                badge: "5 épisodes en bulles",
+                format: "PDF Numérique",
+                coverGradient: "from-[#9B5D2E] to-[#572F12]",
+                accent: "#FDE08D",
+                summary: "Détente et fous rires garantis avec Léo ! Cinq épisodes humoristiques présentés sous forme de sketches illustrés en bulles.",
+                details: "5 épisodes humoristiques en bulles • Format PDF."
+            }
+        ];
+
+        // State
+        let activeCategory = 'Tout';
+        let searchQuery = '';
+        let cart = []; // [{ bookId, qty }]
+        let currentWhatsAppMessage = '';
+
+        // Format price in FCFA
+        function formatPrice(amount) {
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
+        }
+
+        // Toast helper
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2200);
+        }
+
+        // Render Category Tabs
+        function renderCategories() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === activeCategory;
+                return `
+                    <button
+                        type="button"
+                        onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+                        class="whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                            isActive
+                                ? 'bg-burgundy text-white shadow-sm'
+                                : 'bg-white text-stone-700 border border-stone-200 hover:border-burgundy/40 hover:text-burgundy'
+                        }"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderBooks();
+        }
+
+        // Filter & Render Books
+        function renderBooks() {
+            const grid = document.getElementById('booksGrid');
+            const emptyState = document.getElementById('emptyState');
+            const resultsCount = document.getElementById('resultsCount');
+
+            const query = searchQuery.trim().toLowerCase();
+            const filtered = BOOKS.filter(book => {
+                const matchCategory = activeCategory === 'Tout' || book.category === activeCategory;
+                const matchQuery = !query ||
+                    book.title.toLowerCase().includes(query) ||
+                    book.category.toLowerCase().includes(query) ||
+                    book.summary.toLowerCase().includes(query) ||
+                    book.badge.toLowerCase().includes(query);
+                return matchCategory && matchQuery;
+            });
+
+            resultsCount.textContent = `${filtered.length} ouvrage${filtered.length > 1 ? 's' : ''}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(book => `
+                <article class="book-card bg-white rounded-2xl border border-stone-200/80 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+                    <!-- Styled CSS Book Cover -->
+                    <div onclick="openBookModal(${book.id})" class="cursor-pointer p-5 pb-4 bg-gradient-to-b from-stone-100/80 to-cream/40 flex justify-center">
+                        <div class="book-cover w-40 h-52 rounded-r-lg rounded-l-sm bg-gradient-to-br ${book.coverGradient} p-4 flex flex-col justify-between text-white select-none">
+                            <div class="flex items-center justify-between text-[9px] uppercase tracking-widest opacity-85" style="color: ${book.accent}">
+                                <span>TOGBEVI Eloïse</span>
+                            </div>
+                            <div class="my-auto py-2">
+                                <div class="w-6 h-[1.5px] mb-2" style="background-color: ${book.accent}"></div>
+                                <h4 class="font-serif font-bold text-sm leading-snug line-clamp-4">${book.title}</h4>
+                            </div>
+                            <div class="text-[9px] font-medium px-2 py-0.5 rounded bg-black/25 w-fit text-stone-100">
+                                ${book.format}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-4 pt-2 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="text-[11px] font-semibold text-burgundy bg-burgundy/10 px-2.5 py-0.5 rounded-full truncate">${book.category}</span>
+                        </div>
+                        <h3 onclick="openBookModal(${book.id})" class="cursor-pointer font-serif font-bold text-base text-charcoal hover:text-burgundy transition-colors leading-snug mb-1">
+                            ${book.title}
+                        </h3>
+                        <p class="text-xs text-stone-500 mb-2 font-medium">${book.badge}</p>
+                        <p class="text-xs text-stone-600 line-clamp-2 mb-4 flex-1">${book.summary}</p>
+
+                        <!-- Price & Actions -->
+                        <div class="pt-3 border-t border-stone-100 flex flex-col gap-2.5">
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-lg font-bold text-burgundy">${formatPrice(book.price)}</span>
+                                <span class="text-[10px] text-stone-400">Prix provisoire</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button
+                                    type="button"
+                                    onclick="addToCart(${book.id})"
+                                    class="py-2 px-2.5 rounded-xl bg-cream hover:bg-gold-light border border-stone-200 text-charcoal text-xs font-semibold transition-colors cursor-pointer"
+                                >
+                                    + Panier
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="orderSingleBook(${book.id})"
+                                    class="py-2 px-2.5 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white text-xs font-semibold transition-colors cursor-pointer"
+                                >
+                                    Commander
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Book Detail Modal
+        function openBookModal(bookId) {
+            const book = BOOKS.find(b => b.id === bookId);
+            if (!book) return;
+
+            const content = document.getElementById('bookModalContent');
+            content.innerHTML = `
+                <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
+                    <!-- Cover -->
+                    <div class="shrink-0">
+                        <div class="book-cover w-44 h-60 rounded-r-lg rounded-l-sm bg-gradient-to-br ${book.coverGradient} p-5 flex flex-col justify-between text-white">
+                            <div class="text-[10px] uppercase tracking-widest opacity-90" style="color: ${book.accent}">
+                                TOGBEVI Eloïse
+                            </div>
+                            <div class="my-auto">
+                                <div class="w-8 h-[2px] mb-3" style="background-color: ${book.accent}"></div>
+                                <h4 class="font-serif font-bold text-base leading-snug">${book.title}</h4>
+                            </div>
+                            <div class="text-[10px] font-medium px-2 py-0.5 rounded bg-black/25 w-fit">
+                                ${book.format}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Info -->
+                    <div class="flex-1 text-center sm:text-left">
+                        <span class="inline-block text-xs font-semibold text-burgundy bg-burgundy/10 px-3 py-1 rounded-full mb-2">${book.category}</span>
+                        <h3 class="font-serif text-2xl font-bold text-charcoal leading-tight mb-1">${book.title}</h3>
+                        <p class="text-xs text-stone-500 mb-4">Par <strong>TOGBEVI Eloïse</strong> • ${book.badge}</p>
+
+                        <p class="text-sm text-stone-700 leading-relaxed mb-4">${book.summary}</p>
+
+                        <div class="bg-white rounded-2xl border border-stone-200 p-3.5 mb-5 text-left space-y-1.5">
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-stone-500">Prix (provisoire)</span>
+                                <span class="text-xl font-bold text-burgundy">${formatPrice(book.price)}</span>
+                            </div>
+                            <p class="text-xs text-stone-600">📄 Format : <strong>${book.format}</strong> livré par WhatsApp</p>
+                            <p class="text-xs text-stone-600">💳 Paiement sécurisé via <strong>MTN MoMo, Moov Money ou Celtiis Cash</strong></p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <button
+                                type="button"
+                                onclick="addToCart(${book.id}); closeBookModal();"
+                                class="flex-1 py-3 px-4 rounded-xl bg-white hover:bg-gold-light border border-stone-300 text-charcoal font-semibold text-sm transition-colors cursor-pointer"
+                            >
+                                Ajouter au panier
+                            </button>
+                            <button
+                                type="button"
+                                onclick="closeBookModal(); orderSingleBook(${book.id});"
+                                class="flex-1 py-3 px-4 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                            >
+                                <span>Commander sur WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('bookModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookModal() {
+            const modal = document.getElementById('bookModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Cart Management
+        function addToCart(bookId) {
+            const existing = cart.find(item => item.bookId === bookId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ bookId, qty: 1 });
+            }
+            updateCartUI();
+            showToast('Livre ajouté au panier');
+        }
+
+        function changeQty(bookId, delta) {
+            const item = cart.find(i => i.bookId === bookId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.bookId !== bookId);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(bookId) {
+            cart = cart.filter(i => i.bookId !== bookId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+            document.getElementById('cartSubtitle').textContent = `${totalItems} article${totalItems > 1 ? 's' : ''} sélectionné${totalItems > 1 ? 's' : ''}`;
+
+            const container = document.getElementById('cartItems');
+            const checkoutBtn = document.getElementById('checkoutCartBtn');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 px-4">
+                        <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-stone-200/70 flex items-center justify-center text-xl">🛒</div>
+                        <p class="font-medium text-charcoal mb-1">Votre panier est vide</p>
+                        <p class="text-xs text-stone-500">Ajoutez des livres depuis le catalogue pour les commander en une seule fois.</p>
+                    </div>
+                `;
+                document.getElementById('cartTotal').textContent = '0 FCFA';
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            let total = 0;
+
+            container.innerHTML = cart.map(item => {
+                const book = BOOKS.find(b => b.id === item.bookId);
+                if (!book) return '';
+                const lineTotal = book.price * item.qty;
+                total += lineTotal;
+                return `
+                    <div class="bg-white rounded-2xl p-3.5 border border-stone-200/80 flex items-center gap-3">
+                        <div class="w-11 h-14 shrink-0 rounded-r rounded-l-sm bg-gradient-to-br ${book.coverGradient} shadow-sm"></div>
+                        <div class="flex-1 min-w-0">
+                            <h5 class="font-serif font-bold text-sm text-charcoal truncate">${book.title}</h5>
+                            <p class="text-xs text-burgundy font-semibold">${formatPrice(book.price)}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button type="button" onclick="changeQty(${book.id}, -1)" class="w-6 h-6 rounded-full bg-stone-100 hover:bg-stone-200 text-xs font-bold">−</button>
+                                <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                                <button type="button" onclick="changeQty(${book.id}, 1)" class="w-6 h-6 rounded-full bg-stone-100 hover:bg-stone-200 text-xs font-bold">+</button>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end justify-between self-stretch">
+                            <button type="button" onclick="removeFromCart(${book.id})" class="text-stone-400 hover:text-burgundy text-xs" aria-label="Supprimer">✕</button>
+                            <span class="text-xs font-bold text-charcoal">${formatPrice(lineTotal)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cartTotal').textContent = formatPrice(total);
+        }
+
+        function openCart() {
+            document.getElementById('cartDrawer').classList.remove('hidden');
+        }
+
+        function closeCart() {
+            document.getElementById('cartDrawer').classList.add('hidden');
+        }
+
+        // WhatsApp Order Generation
+        function orderSingleBook(bookId) {
+            const book = BOOKS.find(b => b.id === bookId);
+            if (!book) return;
+
+            const message =
+`Bonjour Éloïse, je souhaite commander ce livre depuis *Le Rayon d'Éloïse* :
+
+• 1 × ${book.title} (${formatPrice(book.price)})
+
+*Total : ${formatPrice(book.price)}*
+Format souhaité : PDF Numérique.
+
+Pouvez-vous me communiquer vos coordonnées *MTN MoMo*, *Moov Money* ou *Celtiis Cash* pour finaliser le paiement ? Merci !`;
+
+            openWhatsAppModal(message);
+        }
+
+        function checkoutCart() {
+            if (cart.length === 0) return;
+
+            let total = 0;
+            const lines = cart.map(item => {
+                const book = BOOKS.find(b => b.id === item.bookId);
+                if (!book) return '';
+                const lineTotal = book.price * item.qty;
+                total += lineTotal;
+                return `• ${item.qty} × ${book.title} (${formatPrice(lineTotal)})`;
+            }).filter(Boolean).join('\n');
+
+            const message =
+`Bonjour Éloïse, je souhaite passer une commande depuis *Le Rayon d'Éloïse* :
+
+${lines}
+
+*Total : ${formatPrice(total)}*
+Format souhaité : PDF Numérique.
+
+Pouvez-vous me communiquer vos coordonnées *MTN MoMo*, *Moov Money* ou *Celtiis Cash* pour finaliser le paiement ? Merci !`;
+
+            closeCart();
+            openWhatsAppModal(message);
+        }
+
+        function openDirectWhatsApp(message) {
+            openWhatsAppModal(message);
+        }
+
+        function openWhatsAppModal(message) {
+            currentWhatsAppMessage = message;
+            document.getElementById('whatsappMessagePreview').value = message;
+            document.getElementById('copyMessageBtn').textContent = 'Copier le message';
+            const modal = document.getElementById('whatsappModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWhatsAppModal() {
+            const modal = document.getElementById('whatsappModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyWhatsAppMessage() {
+            const textarea = document.getElementById('whatsappMessagePreview');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                document.getElementById('copyMessageBtn').textContent = '✓ Message copié !';
+                showToast('Message copié dans le presse-papiers');
+            } catch (e) {
+                showToast('Sélectionnez le texte pour copier');
+            }
+        }
+
+        function sendToWhatsApp() {
+            const encoded = encodeURIComponent(currentWhatsAppMessage);
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // Event Listeners
+        document.getElementById('cartBtn').addEventListener('click', openCart);
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderBooks();
+        });
+
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+            activeCategory = 'Tout';
+            searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            renderCategories();
+            renderBooks();
+        });
+
+        // Initial Render
+        renderCategories();
+        renderBooks();
+        updateCartUI();
+    </script>
+</body>
+</html>

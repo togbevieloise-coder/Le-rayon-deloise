@@ -134,19 +134,19 @@
                         <span>✨</span> Éditions numériques • Livraison instantanée au Bénin
                     </span>
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold text-charcoal text-xs font-bold shadow-sm">
-                        <span>🏷️</span> Des œuvres accessibles de 100 FCFA à 500 FCFA
+                        <span>🏷️</span> Toute la bibliothèque est gratuite
                     </span>
                 </div>
                 <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4">
                     Des histoires qui touchent le cœur & des manuels pour réussir.
                 </h2>
                 <p class="text-stone-200 text-sm sm:text-base leading-relaxed mb-6">
-                    Découvrez les romans, contes illustrés, livrets éducatifs maternelle et packs de révision BEPC/CM2 créés par <strong class="text-white">TOGBEVI Eloïse</strong>. Commandez facilement sur WhatsApp et payez via Mobile Money.
+                    Découvrez les romans, contes illustrés, livrets éducatifs maternelle et packs de révision BEPC/CM2 créés par <strong class="text-white">TOGBEVI Eloïse</strong>. Tous les ouvrages sont disponibles gratuitement sur demande WhatsApp.
                 </p>
                 <div class="flex flex-wrap items-center gap-2.5 text-xs font-medium">
-                    <span class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">📱 MTN MoMo</span>
-                    <span class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">💳 Moov Money</span>
-                    <span class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">⚡ Celtiis Cash</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">🎁 Gratuit</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">📱 Demande WhatsApp</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">⚡ Livraison gratuite</span>
                     <span class="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">📄 Format PDF Numérique</span>
                 </div>
             </div>
@@ -202,7 +202,7 @@
                     <div class="w-12 h-12 rounded-2xl bg-gold-light text-burgundy font-serif font-bold text-xl flex items-center justify-center mb-4">2</div>
                     <h4 class="font-bold text-charcoal mb-2">Commandez sur WhatsApp</h4>
                     <p class="text-sm text-stone-600 leading-relaxed">
-                        Envoyez votre commande pré-remplie sur WhatsApp et réglez facilement par <strong>MTN MoMo</strong>, <strong>Moov Money</strong> ou <strong>Celtiis Cash</strong>.
+                        Envoyez votre demande pré-remplie sur WhatsApp : tous les livres sont gratuits.
                     </p>
                 </div>
                 <!-- Step 3 -->
@@ -210,7 +210,7 @@
                     <div class="w-12 h-12 rounded-2xl bg-gold-light text-burgundy font-serif font-bold text-xl flex items-center justify-center mb-4">3</div>
                     <h4 class="font-bold text-charcoal mb-2">Recevez vos PDF</h4>
                     <p class="text-sm text-stone-600 leading-relaxed">
-                        Dès confirmation de votre paiement, vos livres numériques (PDF haute qualité) vous sont livrés directement sur WhatsApp.
+                        Vos livres numériques (PDF haute qualité) vous sont envoyés gratuitement directement sur WhatsApp.
                     </p>
                 </div>
             </div>
@@ -283,7 +283,7 @@
                     <span class="text-stone-600 font-medium">Total</span>
                     <span id="cartTotal" class="text-xl font-bold text-burgundy">0 FCFA</span>
                 </div>
-                <p class="text-[11px] text-stone-500 text-center">Paiement par MTN MoMo, Moov Money ou Celtiis Cash lors de l'échange sur WhatsApp.</p>
+                <p class="text-[11px] text-stone-500 text-center">Tous les ouvrages sont disponibles gratuitement.</p>
                 <button
                     id="checkoutCartBtn"
                     type="button"
@@ -376,13 +376,13 @@
             'Sensibilisation'
         ];
 
-        // Catalogue pré-rempli des œuvres de TOGBEVI Eloïse (prix accessibles de 100 à 500 FCFA)
+        // Catalogue complet des œuvres gratuites de TOGBEVI Eloïse
         const BOOKS = [
             {
                 id: 1,
                 title: "Le prix de la lumière",
                 category: "Romans & Drames",
-                price: 400,
+                price: 0,
                 badge: "Drame familial illustré",
                 format: "PDF Numérique",
                 coverGradient: "from-[#7A2E3A] to-[#3B151B]",
@@ -394,7 +394,7 @@
                 id: 2,
                 title: "L'Ombre d'un Mari Modèle",
                 category: "Romans & Drames",
-                price: 500,
+                price: 0,
                 badge: "11 chapitres illustrés",
                 format: "PDF Numérique",
                 coverGradient: "from-[#2C2A4A] to-[#121124]",
@@ -406,7 +406,7 @@
                 id: 3,
                 title: "La Reine des Mirages",
                 category: "Romans & Drames",
-                price: 350,
+                price: 0,
                 badge: "Mini-livre illustré",
                 format: "PDF Numérique",
                 coverGradient: "from-[#8F4A2B] to-[#4A2010]",
@@ -418,7 +418,7 @@
                 id: 4,
                 title: "La Tentatrice des Abysses",
                 category: "Contes & Suspense",
-                price: 350,
+                price: 0,
                 badge: "10 chapitres illustrés",
                 format: "PDF Numérique",
                 coverGradient: "from-[#174A5B] to-[#0B222A]",
@@ -430,7 +430,7 @@
                 id: 5,
                 title: "Les Larmes d'Or et le Sommeil du Destin",
                 category: "Contes & Suspense",
-                price: 300,
+                price: 0,
                 badge: "Conte multi-épisodes",
                 format: "PDF Numérique",
                 coverGradient: "from-[#6E5120] to-[#36260B]",
@@ -442,7 +442,7 @@
                 id: 6,
                 title: "La Fée sous la Carapace",
                 category: "Contes & Suspense",
-                price: 200,
+                price: 0,
                 badge: "Conte pour tous",
                 format: "PDF Numérique",
                 coverGradient: "from-[#2E5E4E] to-[#163329]",
@@ -454,7 +454,7 @@
                 id: 7,
                 title: "Kit Éducatif d'Hygiène (Bénin)",
                 category: "Éducatif & Maternelle",
-                price: 350,
+                price: 0,
                 badge: "6 épisodes + exercices",
                 format: "PDF Numérique",
                 coverGradient: "from-[#1E6B7B] to-[#103D47]",
@@ -466,7 +466,7 @@
                 id: 8,
                 title: "Livret Éducatif Maternelle",
                 category: "Éducatif & Maternelle",
-                price: 300,
+                price: 0,
                 badge: "11 épisodes ludiques",
                 format: "PDF Numérique",
                 coverGradient: "from-[#B5543E] to-[#6B2A1C]",
@@ -478,7 +478,7 @@
                 id: 9,
                 title: "L'Importance de l'École",
                 category: "Éducatif & Maternelle",
-                price: 250,
+                price: 0,
                 badge: "6 épisodes illustrés",
                 format: "PDF Numérique",
                 coverGradient: "from-[#3D5A80] to-[#1D2D44]",
@@ -490,7 +490,7 @@
                 id: 10,
                 title: "Pack Révision BEPC (6 matières)",
                 category: "Manuels BEPC / CM2",
-                price: 500,
+                price: 0,
                 badge: "Programme Bénin",
                 format: "PDF Numérique",
                 coverGradient: "from-[#1D3557] to-[#0E1B2E]",
@@ -502,7 +502,7 @@
                 id: 11,
                 title: "Épreuves CM2 + Corrigés",
                 category: "Manuels BEPC / CM2",
-                price: 300,
+                price: 0,
                 badge: "Sujets & corrigés",
                 format: "PDF Numérique",
                 coverGradient: "from-[#3B6E4C] to-[#1E3B27]",
@@ -514,7 +514,7 @@
                 id: 12,
                 title: "Série Sport, Bien-être & Nutrition",
                 category: "Bien-être & Sketches",
-                price: 250,
+                price: 0,
                 badge: "10 épisodes illustrés",
                 format: "PDF Numérique",
                 coverGradient: "from-[#4A6B3B] to-[#26381E]",
@@ -526,7 +526,7 @@
                 id: 13,
                 title: "Les Aventures de Léo (Sketches)",
                 category: "Bien-être & Sketches",
-                price: 100,
+                price: 0,
                 badge: "5 épisodes en bulles",
                 format: "PDF Numérique",
                 coverGradient: "from-[#9B5D2E] to-[#572F12]",
@@ -538,7 +538,7 @@
                 id: 14,
                 title: "Ce qu'il reste de nous",
                 category: "Romans & Drames",
-                price: 50,
+                price: 0,
                 badge: "Roman dramatique",
                 format: "PDF Numérique",
                 coverGradient: "from-[#7A2E3A] to-[#3B151B]",
@@ -550,7 +550,7 @@
                 id: 15,
                 title: "Annale Bac D&C",
                 category: "Manuels BEPC / CM2",
-                price: 100,
+                price: 0,
                 badge: "Annales & révisions",
                 format: "PDF Numérique",
                 coverGradient: "from-[#1D3557] to-[#0E1B2E]",
@@ -562,7 +562,7 @@
                 id: 16,
                 title: "Je m'entraîne Classe CE2",
                 category: "Manuel éducatif Maison",
-                price: 300,
+                price: 0,
                 badge: "100 exercices",
                 format: "PDF Numérique",
                 coverGradient: "from-[#4D7C6A] to-[#24483A]",
@@ -574,7 +574,7 @@
                 id: 17,
                 title: "Je m'entraîne Classe CE2",
                 category: "Manuel éducatif Maison",
-                price: 300,
+                price: 0,
                 badge: "100 corrigés",
                 format: "PDF Numérique",
                 coverGradient: "from-[#4D7C6A] to-[#24483A]",
@@ -586,7 +586,7 @@
                 id: 18,
                 title: "Recueil de Mathématique Bac C et D",
                 category: "Manuel d’étude",
-                price: 50,
+                price: 0,
                 badge: "Entraînement quotidien",
                 format: "PDF Numérique",
                 coverGradient: "from-[#1D3557] to-[#0E1B2E]",
@@ -598,7 +598,7 @@
                 id: 19,
                 title: "Recueil de PCT",
                 category: "Manuel d’étude indépendant",
-                price: 50,
+                price: 0,
                 badge: "Préparation du Bac",
                 format: "PDF Numérique",
                 coverGradient: "from-[#3B6E4C] to-[#1E3B27]",
@@ -610,7 +610,7 @@
                 id: 20,
                 title: "La femme qu'ils pensaient pouvoir humilier",
                 category: "Récit & fiction",
-                price: 200,
+                price: 0,
                 badge: "Récit fantastique",
                 format: "PDF Numérique",
                 coverGradient: "from-[#7A2E3A] to-[#3B151B]",
@@ -622,7 +622,7 @@
                 id: 21,
                 title: "Les mains longues de Mimi",
                 category: "Comédie",
-                price: 100,
+                price: 0,
                 badge: "Comédie morale",
                 format: "PDF Numérique",
                 coverGradient: "from-[#9B5D2E] to-[#572F12]",
@@ -652,7 +652,7 @@
 
         // Format price in FCFA
         function formatPrice(amount) {
-            if (amount === 0) return 'Gratuit';
+            if (amount === 0) return 'Gratuit, 0 FCFA';
             return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
         }
 
@@ -817,7 +817,7 @@
                                 <span class="text-xl font-bold text-burgundy">${formatPrice(book.price)}</span>
                             </div>
                             <p class="text-xs text-stone-600">📄 Format : <strong>${book.format}</strong> livré par WhatsApp</p>
-                            <p class="text-xs text-stone-600">💳 Paiement sécurisé via <strong>MTN MoMo, Moov Money ou Celtiis Cash</strong></p>
+                            <p class="text-xs text-stone-600">🎁 <strong>Accès gratuit</strong></p>
                         </div>
 
                         <div class="flex flex-col sm:flex-row gap-2.5">
@@ -891,7 +891,7 @@
                     <div class="text-center py-12 px-4">
                         <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-stone-200/70 flex items-center justify-center text-xl">🛒</div>
                         <p class="font-medium text-charcoal mb-1">Votre panier est vide</p>
-                        <p class="text-xs text-stone-500">Ajoutez des livres depuis le catalogue pour les commander en une seule fois.</p>
+                        <p class="text-xs text-stone-500">Ajoutez les livres gratuits depuis le catalogue pour les demander en une seule fois.</p>
                     </div>
                 `;
                 document.getElementById('cartTotal').textContent = '0 FCFA';
@@ -951,7 +951,7 @@
 *Total : ${formatPrice(book.price)}*
 Format souhaité : PDF Numérique.
 
-Pouvez-vous me communiquer vos coordonnées *MTN MoMo*, *Moov Money* ou *Celtiis Cash* pour finaliser le paiement ? Merci !`;
+Merci de m'envoyer ce livre gratuitement.`;
 
             openWhatsAppModal(message);
         }
@@ -976,7 +976,7 @@ ${lines}
 *Total : ${formatPrice(total)}*
 Format souhaité : PDF Numérique.
 
-Pouvez-vous me communiquer vos coordonnées *MTN MoMo*, *Moov Money* ou *Celtiis Cash* pour finaliser le paiement ? Merci !`;
+Merci de m'envoyer ces livres gratuitement.`;
 
             closeCart();
             openWhatsAppModal(message);

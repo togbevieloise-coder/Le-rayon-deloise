@@ -160,7 +160,7 @@
         <div class="mb-7">
             <div class="flex items-center justify-between mb-3">
                 <h3 class="text-lg sm:text-xl font-bold text-charcoal">Notre Catalogue</h3>
-                <span id="resultsCount" class="text-xs sm:text-sm text-stone-500 font-medium">15 ouvrages</span>
+                <span id="resultsCount" class="text-xs sm:text-sm text-stone-500 font-medium">22 ouvrages</span>
             </div>
             <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
                 <!-- Populated by JS -->
@@ -367,7 +367,13 @@
             'Contes & Suspense',
             'Éducatif & Maternelle',
             'Manuels BEPC / CM2',
-            'Bien-être & Sketches'
+            'Bien-être & Sketches',
+            'Manuel éducatif Maison',
+            'Manuel d’étude',
+            'Manuel d’étude indépendant',
+            'Récit & fiction',
+            'Comédie',
+            'Sensibilisation'
         ];
 
         // Catalogue pré-rempli des œuvres de TOGBEVI Eloïse (prix accessibles de 100 à 500 FCFA)
@@ -551,6 +557,90 @@
                 accent: "#E3B85D",
                 summary: "Une annale pratique pour préparer le baccalauréat D&C avec des sujets types et des contenus adaptés à la révision.",
                 details: "Annales et contenus de révision • Format PDF."
+            },
+            {
+                id: 16,
+                title: "Je m'entraîne Classe CE2",
+                category: "Manuel éducatif Maison",
+                price: 300,
+                badge: "100 exercices",
+                format: "PDF Numérique",
+                coverGradient: "from-[#4D7C6A] to-[#24483A]",
+                accent: "#F3D38C",
+                summary: "100 exercices pour accompagner le suivi éducatif de l'enfant à la maison. Utilisable par tous : enfants, parents et maîtres d'étude.",
+                details: "Cahier d'exercices CE2 • Accessible aux enfants, parents et maîtres d'étude."
+            },
+            {
+                id: 17,
+                title: "Je m'entraîne Classe CE2",
+                category: "Manuel éducatif Maison",
+                price: 300,
+                badge: "100 corrigés",
+                format: "PDF Numérique",
+                coverGradient: "from-[#4D7C6A] to-[#24483A]",
+                accent: "#F3D38C",
+                summary: "100 corrigés des exercices pour guider les réponses de l'élève.",
+                details: "Corrigés CE2 • Guide pratique pour accompagner les réponses de l'élève."
+            },
+            {
+                id: 18,
+                title: "Recueil de Mathématique Bac C et D",
+                category: "Manuel d’étude",
+                price: 50,
+                badge: "Entraînement quotidien",
+                format: "PDF Numérique",
+                coverGradient: "from-[#1D3557] to-[#0E1B2E]",
+                accent: "#E3B85D",
+                summary: "Exercices pour s'entraîner au quotidien. Le Bac se prépare chaque jour.",
+                details: "Exercices de mathématiques • Préparation au Bac C et D."
+            },
+            {
+                id: 19,
+                title: "Recueil de PCT",
+                category: "Manuel d’étude indépendant",
+                price: 50,
+                badge: "Préparation du Bac",
+                format: "PDF Numérique",
+                coverGradient: "from-[#3B6E4C] to-[#1E3B27]",
+                accent: "#F3D38C",
+                summary: "S'entraîner pour préparer le Bac. Une inspiration indépendante créée par l'auteur pour aider à améliorer le niveau.",
+                details: "Recueil PCT indépendant • Exercices pour progresser et préparer le Bac."
+            },
+            {
+                id: 20,
+                title: "La femme qu'ils pensaient pouvoir humilier",
+                category: "Récit & fiction",
+                price: 200,
+                badge: "Récit fantastique",
+                format: "PDF Numérique",
+                coverGradient: "from-[#7A2E3A] to-[#3B151B]",
+                accent: "#E3B85D",
+                summary: "Un récit fantastique de plusieurs épisodes très intéressant pour améliorer vos quotidiens.",
+                details: "Fiction en plusieurs épisodes • Format PDF numérique."
+            },
+            {
+                id: 21,
+                title: "Les mains longues de Mimi",
+                category: "Comédie",
+                price: 100,
+                badge: "Comédie morale",
+                format: "PDF Numérique",
+                coverGradient: "from-[#9B5D2E] to-[#572F12]",
+                accent: "#FDE08D",
+                summary: "Une comédie sur l'orgueil, les fausses amitiés et l'hypocrisie.",
+                details: "Comédie illustrée • Format PDF numérique."
+            },
+            {
+                id: 22,
+                title: "Les dangers de l'alcool",
+                category: "Sensibilisation",
+                price: 0,
+                badge: "Livre gratuit",
+                format: "PDF Numérique",
+                coverGradient: "from-[#174A5B] to-[#0B222A]",
+                accent: "#E0B963",
+                summary: "Pour sensibiliser la population et le monde entier aux dangers de l'alcool.",
+                details: "Livre gratuit de sensibilisation • Format PDF numérique."
             }
         ];
 
@@ -562,6 +652,7 @@
 
         // Format price in FCFA
         function formatPrice(amount) {
+            if (amount === 0) return 'Gratuit';
             return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
         }
 
